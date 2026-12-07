@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Wish For You ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#ffd6e7,#e8d8ff,#ffe6ec);
+ overflow:hidden;
+ text-align:center;
+ color:#70445c;
+}
+.card{
+ width:90%;
+ max-width:390px;
+ padding:35px 23px;
+ background:#ffffffd9;
+ border-radius:25px;
+ box-shadow:0 12px 40px #b77b9b55;
+}
+h1{color:#e47ba7}
+p{line-height:1.8}
+button{
+ border:0;
+ padding:14px 28px;
+ border-radius:30px;
+ background:#ec8bb2;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+}
+#message{display:none}
+.heart{
+ position:absolute;
+ bottom:-30px;
+ animation:float 7s linear infinite;
+ opacity:.6;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+ <div style="font-size:45px">🌸</div>
+ <h1>A Little Wish For You</h1>
+ <p>Hey! Someone has a little surprise for you...</p>
+
+ <button onclick="openWish()">Tap to Open 💌</button>
+
+ <div id="message">
+  <h2>All The Best! ❤️</h2>
+  <p>
+   Wishing you the very best for your O/L exams! 📚✨
+   <br><br>
+   Believe in yourself, stay confident
+   and give your best.
+   <br><br>
+   No matter what happens,
+   always keep smiling.
+   <br><br>
+   You deserve beautiful things.
+  </p>
+  <h3>Good Luck! 🌷</h3>
+  <p>With lots of good wishes,<br>
+  <b>— Zaith ❤️</b></p>
+ </div>
+</div>
+
+<script>
+function openWish(){
+ document.querySelector("button").style.display="none";
+ document.querySelector("#message").style.display="block";
+ document.querySelector(".card").style.animation="pop .6s";
+}
+
+setInterval(()=>{
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML=["❤️","💕","🌸","✨"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},500);
+</script>
+
+<style>
+@keyframes pop{
+ from{transform:scale(.9);opacity:.5}
+ to{transform:scale(1);opacity:1}
+}
+</style>
+
+</body>
+</html>
