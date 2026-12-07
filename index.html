@@ -105,6 +105,17 @@ setInterval(()=>{
  to{transform:scale(1);opacity:1}
 }
 </style>
+ <audio id="duaAudio" loop>
+    <source src="dua.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playDua()">🔊 Play Audio</button>
+
+<script>
+function playDua() {
+    document.getElementById("duaAudio").play();
+}
+</script>
 
 </body>
 </html>
